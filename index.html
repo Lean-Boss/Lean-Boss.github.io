@@ -146,7 +146,7 @@ nav{
   border-bottom:1px solid var(--rule);
 }
 .hero-left{
-  padding:56px 36px 48px;
+  padding:52px 36px 44px;
   border-right:1px solid var(--rule);
   display:flex;
   flex-direction:column;
@@ -165,11 +165,38 @@ h1{
   font-weight:400;
   font-size:clamp(58px,7.5vw,92px);
   line-height:.98;
-  letter-spacing:0;
-  word-spacing:.14em;
-  margin-bottom:22px;
+  letter-spacing:.01em;
+  word-spacing:.18em;
+  margin-bottom:14px;
 }
 h1 em{font-style:italic;color:var(--accent)}
+
+/* live typing line */
+.role-line{
+  font-family:var(--mono);
+  font-size:clamp(14.5px,1.55vw,17px);
+  color:var(--muted);
+  min-height:1.6em;
+  margin-bottom:20px;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.role-line .typed{
+  color:var(--ink);
+  font-weight:600;
+}
+.role-line .caret{
+  display:inline-block;
+  width:8px;
+  height:1.1em;
+  background:var(--accent);
+  vertical-align:-2px;
+  animation:blink 1s steps(1) infinite;
+}
+@keyframes blink{50%{opacity:0}}
+
 .lede{
   font-size:16.5px;
   color:var(--muted);
@@ -268,7 +295,7 @@ h1 em{font-style:italic;color:var(--accent)}
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:10px;
-  margin-bottom:18px;
+  margin-bottom:16px;
 }
 .slot{
   border:1px solid var(--rule);
@@ -293,17 +320,18 @@ h1 em{font-style:italic;color:var(--accent)}
   display:block;
 }
 .sim-controls{
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
   margin-bottom:14px;
 }
 .sim-btn{
   font-family:var(--mono);
   font-size:11.5px;
-  padding:6px 10px;
+  padding:7px 10px;
   border:1px solid var(--rule-soft);
   background:var(--bg);
+  text-align:center;
   transition:all .15s;
 }
 .sim-btn:hover{border-color:var(--rule);background:var(--ink);color:var(--bg)}
@@ -347,8 +375,8 @@ h1 em{font-style:italic;color:var(--accent)}
   font-family:var(--serif);
   font-size:44px;
   line-height:1;
-  letter-spacing:0;
-  word-spacing:.12em;
+  letter-spacing:.01em;
+  word-spacing:.14em;
   margin-bottom:4px;
 }
 .metric .lbl{
@@ -375,8 +403,8 @@ h1 em{font-style:italic;color:var(--accent)}
   font-weight:400;
   font-size:36px;
   line-height:1.12;
-  letter-spacing:0;
-  word-spacing:.16em;
+  letter-spacing:.01em;
+  word-spacing:.18em;
 }
 .sec-bar .idx{
   font-family:var(--mono);
@@ -448,8 +476,8 @@ h1 em{font-style:italic;color:var(--accent)}
   font-weight:400;
   font-size:34px;
   line-height:1.15;
-  letter-spacing:0;
-  word-spacing:.15em;
+  letter-spacing:.01em;
+  word-spacing:.18em;
   margin-bottom:8px;
 }
 .proj-sub{
@@ -537,7 +565,11 @@ h1 em{font-style:italic;color:var(--accent)}
 .proj-card:nth-child(2n){border-right:none}
 .proj-card:hover{background:var(--surface)}
 .proj-card.hide{display:none}
-.proj-card .proj-title{font-size:29px;word-spacing:.15em}
+.proj-card .proj-title{
+  font-size:29px;
+  letter-spacing:.01em;
+  word-spacing:.18em;
+}
 .proj-card .stack-line{margin-top:auto;padding-top:12px}
 .more-row{
   padding:20px 36px;
@@ -711,8 +743,8 @@ h1 em{font-style:italic;color:var(--accent)}
   font-weight:400;
   font-size:clamp(40px,5vw,60px);
   line-height:1.05;
-  letter-spacing:0;
-  word-spacing:.15em;
+  letter-spacing:.01em;
+  word-spacing:.18em;
   margin-bottom:14px;
 }
 .contact p{color:var(--muted);max-width:44ch;font-size:15.5px}
@@ -782,7 +814,7 @@ footer{
   .spec-table th{padding-bottom:4px}
 }
 @media (prefers-reduced-motion:reduce){
-  *{transition:none!important;scroll-behavior:auto!important}
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
@@ -809,8 +841,12 @@ footer{
   <header class="hero" id="top">
     <div class="hero-left">
       <div>
-        <div class="kicker">Software Developer · Systems &amp; Data</div>
+        <div class="kicker">Hi, my name is</div>
         <h1>Vineet <em>Pal</em></h1>
+        <div class="role-line">
+          <span>I build</span>
+          <span><span class="typed" id="typed">data structures in C++.</span><span class="caret" aria-hidden="true"></span></span>
+        </div>
         <p class="lede">
           Software developer working with <strong>C++</strong>, <strong>Python</strong> and <strong>data</strong>. B.Tech CSE (Data Science) graduate from LPU, 2025, with <strong>200+ DSA problems</strong> solved. I like building things end to end, from a data structure written from scratch to a dashboard that answers a real question.
         </p>
@@ -1168,6 +1204,7 @@ cache.get(<em>"b"</em>);     <span class="c">// std::nullopt (miss)</span></div>
 
 <script>
 (function(){
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   // Theme toggle (Paper / Carbon)
@@ -1184,6 +1221,39 @@ cache.get(<em>"b"</em>);     <span class="c">// std::nullopt (miss)</span></div>
     themeBtn.textContent = next === 'carbon' ? 'Theme: Carbon' : 'Theme: Paper';
     localStorage.setItem('vp-theme', next);
   });
+
+  // Live typing line ("I build ...")
+  const roles = [
+    'data structures in C++.',
+    'Python & Flask backends.',
+    'dashboards that explain data.',
+    'clean, tested code.'
+  ];
+  const typedEl = document.getElementById('typed');
+  let ri = 0, ci = 0, deleting = false;
+  function typeLoop() {
+    if (reduce) {
+      typedEl.textContent = roles[0];
+      return;
+    }
+    const word = roles[ri];
+    typedEl.textContent = word.slice(0, ci);
+    if (!deleting && ci < word.length) {
+      ci++;
+      setTimeout(typeLoop, 55);
+    } else if (!deleting) {
+      deleting = true;
+      setTimeout(typeLoop, 1800);
+    } else if (ci > 0) {
+      ci--;
+      setTimeout(typeLoop, 28);
+    } else {
+      deleting = false;
+      ri = (ri + 1) % roles.length;
+      setTimeout(typeLoop, 300);
+    }
+  }
+  typeLoop();
 
   // Mobile nav + Escape close
   const menuBtn = document.getElementById('menuBtn');
