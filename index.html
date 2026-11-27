@@ -7,7 +7,7 @@
 <meta name="description" content="Vineet Pal: software developer working with C++, Python and data. B.Tech CSE (Data Science), LPU 2025. Projects in systems, backend and data analysis.">
 <meta name="theme-color" content="#F4F2EC">
 <meta property="og:title" content="Vineet Pal — Software Developer">
-<meta property="og:description" content="C++, Python and data. Systems, backend and data analysis projects.">
+<meta property="og:description" content="C++, Python and data. Projects in systems, backend and data analysis.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23141413'/><text x='50%' y='54%' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='28' font-weight='700' fill='%23F4F2EC'>VP</text></svg>">
@@ -164,8 +164,9 @@ h1{
   font-family:var(--serif);
   font-weight:400;
   font-size:clamp(58px,7.5vw,92px);
-  line-height:.95;
-  letter-spacing:-.02em;
+  line-height:.98;
+  letter-spacing:0;
+  word-spacing:.14em;
   margin-bottom:22px;
 }
 h1 em{font-style:italic;color:var(--accent)}
@@ -193,6 +194,7 @@ h1 em{font-style:italic;color:var(--accent)}
   border:1px solid var(--rule);
   transition:background .15s,color .15s,border-color .15s;
 }
+.btn svg{width:15px;height:15px;flex:none}
 .btn-primary{background:var(--ink);color:var(--bg)}
 .btn-primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn-ghost:hover{background:var(--ink);color:var(--bg)}
@@ -206,7 +208,15 @@ h1 em{font-style:italic;color:var(--accent)}
   font-size:12px;
   color:var(--muted);
 }
-.social-row a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.social-row a{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  transition:color .15s;
+}
+.social-row a svg{width:15px;height:15px;flex:none}
+.social-row a:hover{color:var(--accent)}
+.social-row a:hover span{text-decoration:underline;text-underline-offset:4px}
 
 /* interactive cache widget */
 .hero-right{
@@ -337,6 +347,8 @@ h1 em{font-style:italic;color:var(--accent)}
   font-family:var(--serif);
   font-size:44px;
   line-height:1;
+  letter-spacing:0;
+  word-spacing:.12em;
   margin-bottom:4px;
 }
 .metric .lbl{
@@ -354,15 +366,17 @@ h1 em{font-style:italic;color:var(--accent)}
   align-items:baseline;
   flex-wrap:wrap;
   gap:12px;
-  padding:18px 36px;
+  padding:20px 36px;
   border-bottom:1px solid var(--rule);
   background:var(--surface);
 }
 .sec-bar h2{
   font-family:var(--serif);
   font-weight:400;
-  font-size:34px;
-  line-height:1.1;
+  font-size:36px;
+  line-height:1.12;
+  letter-spacing:0;
+  word-spacing:.16em;
 }
 .sec-bar .idx{
   font-family:var(--mono);
@@ -411,7 +425,7 @@ h1 em{font-style:italic;color:var(--accent)}
   justify-content:space-between;
   align-items:center;
   gap:12px;
-  margin-bottom:12px;
+  margin-bottom:14px;
   font-family:var(--mono);
   font-size:11.5px;
   text-transform:uppercase;
@@ -419,18 +433,24 @@ h1 em{font-style:italic;color:var(--accent)}
   color:var(--accent);
 }
 .repo-link{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
   color:var(--ink);
   border-bottom:1px solid var(--rule);
-  padding-bottom:1px;
+  padding-bottom:2px;
   transition:color .15s,border-color .15s;
 }
+.repo-link svg{width:13px;height:13px;flex:none}
 .repo-link:hover{color:var(--accent);border-color:var(--accent)}
 .proj-title{
   font-family:var(--serif);
   font-weight:400;
   font-size:34px;
-  line-height:1.1;
-  margin-bottom:6px;
+  line-height:1.15;
+  letter-spacing:0;
+  word-spacing:.15em;
+  margin-bottom:8px;
 }
 .proj-sub{
   font-family:var(--mono);
@@ -447,7 +467,7 @@ h1 em{font-style:italic;color:var(--accent)}
   padding-left:16px;
   color:var(--muted);
   font-size:14.5px;
-  margin-bottom:7px;
+  margin-bottom:8px;
 }
 .proj-list li::before{
   content:"—";
@@ -499,6 +519,7 @@ h1 em{font-style:italic;color:var(--accent)}
 }
 .code-snippet b{color:var(--ink);font-weight:600}
 .code-snippet em{color:var(--accent);font-style:normal}
+.code-snippet .c{color:var(--dim)}
 
 /* project ledger grid */
 .proj-grid{
@@ -516,7 +537,7 @@ h1 em{font-style:italic;color:var(--accent)}
 .proj-card:nth-child(2n){border-right:none}
 .proj-card:hover{background:var(--surface)}
 .proj-card.hide{display:none}
-.proj-card .proj-title{font-size:28px}
+.proj-card .proj-title{font-size:29px;word-spacing:.15em}
 .proj-card .stack-line{margin-top:auto;padding-top:12px}
 .more-row{
   padding:20px 36px;
@@ -527,6 +548,12 @@ h1 em{font-style:italic;color:var(--accent)}
   font-family:var(--mono);
   font-size:12.5px;
 }
+.more-row a{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+}
+.more-row a svg{width:14px;height:14px}
 .more-row a:hover{color:var(--accent)}
 
 /* about & tracks */
@@ -683,7 +710,9 @@ h1 em{font-style:italic;color:var(--accent)}
   font-family:var(--serif);
   font-weight:400;
   font-size:clamp(40px,5vw,60px);
-  line-height:1;
+  line-height:1.05;
+  letter-spacing:0;
+  word-spacing:.15em;
   margin-bottom:14px;
 }
 .contact p{color:var(--muted);max-width:44ch;font-size:15.5px}
@@ -702,6 +731,7 @@ h1 em{font-style:italic;color:var(--accent)}
   align-items:center;
   gap:10px;
 }
+.copy-btn svg{width:14px;height:14px;flex:none}
 .copy-btn:hover{border-color:var(--accent);color:var(--accent)}
 .copy-btn small{font-size:11px;color:var(--dim)}
 footer{
@@ -782,18 +812,30 @@ footer{
         <div class="kicker">Software Developer · Systems &amp; Data</div>
         <h1>Vineet <em>Pal</em></h1>
         <p class="lede">
-          Software developer working with <strong>C++</strong>, <strong>Python</strong>, and <strong>data</strong>. B.Tech CSE (Data Science) graduate from LPU (2025) with <strong>200+ DSA problems</strong> solved. I build things end to end—from a data structure written from scratch to a dashboard that answers a real question.
+          Software developer working with <strong>C++</strong>, <strong>Python</strong> and <strong>data</strong>. B.Tech CSE (Data Science) graduate from LPU, 2025, with <strong>200+ DSA problems</strong> solved. I like building things end to end, from a data structure written from scratch to a dashboard that answers a real question.
         </p>
         <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">Inspect Work →</a>
-          <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+          <a href="#projects" class="btn btn-primary">View my work →</a>
+          <a href="#contact" class="btn btn-ghost">Get in touch</a>
         </div>
       </div>
       <div class="social-row">
-        <a href="https://github.com/Vineet0001" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="https://linkedin.com/in/vineetpal0001" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="mailto:vineet0001pal@gmail.com">Email ↗</a>
-        <a href="https://www.instagram.com/vineeeetttt_/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://github.com/Vineet0001" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub ↗</span>
+        </a>
+        <a href="https://linkedin.com/in/vineetpal0001" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          <span>LinkedIn ↗</span>
+        </a>
+        <a href="mailto:vineet0001pal@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+          <span>Email ↗</span>
+        </a>
+        <a href="https://www.instagram.com/vineeeetttt_/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          <span>Instagram ↗</span>
+        </a>
       </div>
     </div>
 
@@ -835,21 +877,21 @@ footer{
   </header>
 
   <section class="metrics" aria-label="Key Metrics">
-    <div class="metric"><div class="val">200+</div><div class="lbl">DSA Problems Solved</div></div>
-    <div class="metric"><div class="val">100h</div><div class="lbl">C++ DSA Training</div></div>
-    <div class="metric"><div class="val">06</div><div class="lbl">Featured Projects</div></div>
-    <div class="metric"><div class="val">250+</div><div class="lbl">Community Members Led</div></div>
+    <div class="metric"><div class="val">200+</div><div class="lbl">DSA problems solved</div></div>
+    <div class="metric"><div class="val">100+ hrs</div><div class="lbl">C++ DSA training</div></div>
+    <div class="metric"><div class="val">6</div><div class="lbl">Featured projects</div></div>
+    <div class="metric"><div class="val">250+</div><div class="lbl">Community members led</div></div>
   </section>
 
   <main>
     <section id="projects">
       <div class="sec-bar">
-        <h2>Selected Work</h2>
+        <h2>Things I've built</h2>
         <span class="idx">Index 01 · 6 Repositories</span>
       </div>
 
       <div class="filter-bar" role="group" aria-label="Filter projects by category">
-        <button type="button" class="filter-btn on" data-f="all" aria-pressed="true">All (6)</button>
+        <button type="button" class="filter-btn on" data-f="all" aria-pressed="true">All</button>
         <button type="button" class="filter-btn" data-f="sys" aria-pressed="false">C++ / Systems</button>
         <button type="button" class="filter-btn" data-f="be" aria-pressed="false">Backend</button>
         <button type="button" class="filter-btn" data-f="data" aria-pressed="false">Data &amp; ML</button>
@@ -859,14 +901,17 @@ footer{
         <div class="fp-main">
           <div class="tag-line">
             <span>Featured · C++ / Systems</span>
-            <a class="repo-link" href="https://github.com/Vineet0001/in-memory-key-value-store-cpp" target="_blank" rel="noopener">GitHub Repo ↗</a>
+            <a class="repo-link" href="https://github.com/Vineet0001/in-memory-key-value-store-cpp" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              <span>Source ↗</span>
+            </a>
           </div>
           <h3 class="proj-title">In-Memory Key-Value Store</h3>
-          <div class="proj-sub">C++ · Pluggable Eviction Cache</div>
+          <div class="proj-sub">C++ · cache with pluggable eviction</div>
           <ul class="proj-list">
-            <li>O(1) average lookup, insert, and eviction pairing a hash map with a doubly linked list written from scratch.</li>
-            <li>Separated storage, eviction policy, and public interface layers so LRU and FIFO plug cleanly into the same store.</li>
-            <li>Verified with a 33-check test suite and a 2M-request skewed-traffic benchmark.</li>
+            <li>Lookup, insert and evict in O(1) average time by pairing a hash map with a doubly linked list written from scratch</li>
+            <li>Storage, eviction policy and interface in separate layers; LRU and FIFO plug into the same store</li>
+            <li>33-check test suite and a 2M-request benchmark: LRU hit rate 68.5% vs 59.7% for FIFO on skewed traffic</li>
           </ul>
           <div class="stack-line">C++ · STL · OOP · Make</div>
         </div>
@@ -874,20 +919,25 @@ footer{
           <div>
             <div class="bench-title">Benchmark · 2M Skewed Requests (Hit Rate)</div>
             <div class="bench-row">
-              <div class="bench-meta"><span>LRU Policy</span><strong>68.5%</strong></div>
+              <div class="bench-meta"><span>LRU</span><strong>68.5%</strong></div>
               <div class="bench-track"><div class="bench-fill accent" style="width:68.5%"></div></div>
             </div>
             <div class="bench-row">
-              <div class="bench-meta"><span>FIFO Policy</span><strong>59.7%</strong></div>
+              <div class="bench-meta"><span>FIFO</span><strong>59.7%</strong></div>
               <div class="bench-track"><div class="bench-fill" style="width:59.7%"></div></div>
             </div>
           </div>
-          <div class="code-snippet"><b>KVStore</b>&lt;std::string, int&gt; cache(
-  <em>3</em>, std::make_unique&lt;<b>LRUPolicy</b>&lt;std::string&gt;&gt;()
-);
-cache.put(<em>"a"</em>, 1); cache.put(<em>"b"</em>, 2); cache.put(<em>"c"</em>, 3);
-cache.get(<em>"a"</em>);    // "a" moves to front
-cache.put(<em>"d"</em>, 4); // evicts "b" in O(1)</div>
+          <div class="code-snippet"><span class="c">// real usage from the repo</span>
+<b>KVStore</b>&lt;std::string, int&gt; cache(
+    <em>3</em>, std::make_unique&lt;<b>LRUPolicy</b>&lt;std::string&gt;&gt;());
+
+cache.put(<em>"a"</em>, 1);
+cache.put(<em>"b"</em>, 2);
+cache.put(<em>"c"</em>, 3);
+cache.get(<em>"a"</em>);     <span class="c">// a is now most recent</span>
+cache.put(<em>"d"</em>, 4);  <span class="c">// full: evicts "b", O(1)</span>
+
+cache.get(<em>"b"</em>);     <span class="c">// std::nullopt (miss)</span></div>
         </div>
       </article>
 
@@ -895,14 +945,17 @@ cache.put(<em>"d"</em>, 4); // evicts "b" in O(1)</div>
         <article class="proj-card" data-cat="data">
           <div class="tag-line">
             <span>Data &amp; ML</span>
-            <a class="repo-link" href="https://github.com/Vineet0001/sentiment-lens" target="_blank" rel="noopener">Source ↗</a>
+            <a class="repo-link" href="https://github.com/Vineet0001/sentiment-lens" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              <span>Source ↗</span>
+            </a>
           </div>
           <h3 class="proj-title">Sentiment Lens</h3>
-          <div class="proj-sub">X (Twitter) Sentiment Analysis Dashboard</div>
+          <div class="proj-sub">Twitter (X) Sentiment Analysis Dashboard</div>
           <ul class="proj-list">
-            <li>Pulls recent posts via X API v2 or accepts CSV uploads with flexible column mapping.</li>
-            <li>Regex cleaning and TextBlob polarity with a ±0.05 neutral band so near-zero scores aren't misread.</li>
-            <li>Interactive donut chart, polarity histogram, sentiment split, and CSV export.</li>
+            <li>Pulls recent X posts through the X API v2 or takes a CSV upload with flexible column mapping</li>
+            <li>Regex cleaning and TextBlob polarity with a ±0.05 neutral band so near-zero scores aren't misread</li>
+            <li>Donut chart, polarity histogram, sentiment split and CSV export</li>
           </ul>
           <div class="stack-line">Python · Streamlit · Pandas · Plotly · TextBlob</div>
         </article>
@@ -910,14 +963,17 @@ cache.put(<em>"d"</em>, 4); // evicts "b" in O(1)</div>
         <article class="proj-card" data-cat="be">
           <div class="tag-line">
             <span>Backend</span>
-            <a class="repo-link" href="https://github.com/Vineet0001/Flask-Chatbot" target="_blank" rel="noopener">Source ↗</a>
+            <a class="repo-link" href="https://github.com/Vineet0001/Flask-Chatbot" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              <span>Source ↗</span>
+            </a>
           </div>
           <h3 class="proj-title">Flask Chatbot</h3>
-          <div class="proj-sub">Web Chatbot with Multi-API Routing</div>
+          <div class="proj-sub">Web chatbot with API routing</div>
           <ul class="proj-list">
-            <li>Routes each message across built-in rules or OpenWeather, Wikipedia, and OpenAI APIs.</li>
-            <li>Safe AST-based math evaluator in place of <code>eval</code>, with request timeouts and graceful fallbacks.</li>
-            <li>API keys isolated outside the repository via git-ignored config.</li>
+            <li>Flask backend routes each message to built-in rules or to weather, Wikipedia and OpenAI APIs</li>
+            <li>Safe AST-based maths evaluator in place of <code>eval</code>, with request timeouts and graceful fallbacks</li>
+            <li>Keys kept out of the repo through a git-ignored config</li>
           </ul>
           <div class="stack-line">Python · Flask · REST APIs · JavaScript</div>
         </article>
@@ -925,14 +981,17 @@ cache.put(<em>"d"</em>, 4); // evicts "b" in O(1)</div>
         <article class="proj-card" data-cat="sys be">
           <div class="tag-line">
             <span>C++ / Backend</span>
-            <a class="repo-link" href="https://github.com/Vineet0001/CPlusPlus-Chatbot" target="_blank" rel="noopener">Source ↗</a>
+            <a class="repo-link" href="https://github.com/Vineet0001/CPlusPlus-Chatbot" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              <span>Source ↗</span>
+            </a>
           </div>
           <h3 class="proj-title">C++ Chatbot</h3>
-          <div class="proj-sub">Command-Line Assistant over HTTPS</div>
+          <div class="proj-sub">Command-line assistant over HTTPS</div>
           <ul class="proj-list">
-            <li>Calls external REST APIs over HTTPS using <code>libcurl</code> and parses responses with <code>nlohmann/json</code>.</li>
-            <li>Handles weather, math, and small-talk intents with a custom expression parser.</li>
-            <li>Secrets split into a git-ignored header with a setup template.</li>
+            <li>Calls REST APIs over HTTPS with libcurl and parses responses with nlohmann/json</li>
+            <li>Handles weather, maths and small-talk intents with its own expression parser</li>
+            <li>Secrets split into a git-ignored header with a template for setup</li>
           </ul>
           <div class="stack-line">C++ · libcurl · nlohmann/json</div>
         </article>
@@ -940,27 +999,33 @@ cache.put(<em>"d"</em>, 4); // evicts "b" in O(1)</div>
         <article class="proj-card" data-cat="data">
           <div class="tag-line">
             <span>Data &amp; ML</span>
-            <a class="repo-link" href="https://github.com/Vineet0001/netflix-sql-data-analysis" target="_blank" rel="noopener">Source ↗</a>
+            <a class="repo-link" href="https://github.com/Vineet0001/netflix-sql-data-analysis" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              <span>Source ↗</span>
+            </a>
           </div>
           <h3 class="proj-title">Netflix SQL Analysis</h3>
-          <div class="proj-sub">20 Business Questions in MySQL</div>
+          <div class="proj-sub">20 business questions in MySQL</div>
           <ul class="proj-list">
-            <li>Answers 20 analytical questions across content mix, top genres, release trends, and countries.</li>
-            <li>Uses data-quality checks, string/date parsing, scalar subqueries, and CTEs with <code>RANK()</code>.</li>
+            <li>Answers 20 questions on the Netflix catalogue, from content mix to top genres and countries</li>
+            <li>Data-quality checks, string and date parsing, a scalar subquery and a CTE with RANK()</li>
           </ul>
-          <div class="stack-line">MySQL · SQL · CTEs · Window Functions</div>
+          <div class="stack-line">MySQL · SQL · CTEs · Window functions</div>
         </article>
 
         <article class="proj-card" data-cat="data">
           <div class="tag-line">
             <span>Data &amp; ML</span>
-            <a class="repo-link" href="https://github.com/Vineet0001/Demographic-Analysis-ML-R" target="_blank" rel="noopener">Source ↗</a>
+            <a class="repo-link" href="https://github.com/Vineet0001/Demographic-Analysis-ML-R" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              <span>Source ↗</span>
+            </a>
           </div>
           <h3 class="proj-title">Demographic Analysis in R</h3>
-          <div class="proj-sub">Comparing Five ML Models</div>
+          <div class="proj-sub">Comparing five ML models</div>
           <ul class="proj-list">
-            <li>Evaluates decision tree, SVM, linear/polynomial regression, and k-means on <code>HairEyeColor</code>.</li>
-            <li>Scored with RMSE (20.07 linear vs 24.50 polynomial) and visualized using <code>ggplot2</code>.</li>
+            <li>Decision tree, SVM, linear and polynomial regression and k-means on the HairEyeColor dataset</li>
+            <li>Regression scored with RMSE (about 20.07 linear vs 24.50 polynomial), results plotted with ggplot2</li>
           </ul>
           <div class="stack-line">R · ggplot2 · rpart · e1071</div>
         </article>
@@ -968,34 +1033,37 @@ cache.put(<em>"d"</em>, 4); // evicts "b" in O(1)</div>
 
       <div class="more-row">
         <span>Full source history &amp; smaller experiments</span>
-        <a href="https://github.com/Vineet0001?tab=repositories" target="_blank" rel="noopener">Browse all on GitHub ↗</a>
+        <a href="https://github.com/Vineet0001?tab=repositories" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>See everything on GitHub ↗</span>
+        </a>
       </div>
     </section>
 
     <section id="about">
       <div class="sec-bar">
-        <h2>Profile</h2>
+        <h2>About me</h2>
         <span class="idx">Index 02 · Focus Areas</span>
       </div>
       <div class="about-grid">
         <div class="about-copy">
           <p>I'm a <strong>Computer Science graduate (Data Science, 2025)</strong> from Lovely Professional University, based in Ghaziabad, India.</p>
-          <p>My strongest ground is <strong>C++ and data structures</strong>. I completed a 100+ hour C++ DSA course with GeeksforGeeks, solved 200+ problems, and built an O(1) LRU/FIFO key-value store from scratch with its own doubly linked list, test suite, and benchmark.</p>
-          <p>On the <strong>Python</strong> side, I build backends and data tools—from a Flask chatbot routing across external APIs to a Streamlit sentiment dashboard—alongside <strong>SQL and R</strong> for analysis and modelling.</p>
+          <p>My strongest ground is <strong>C++ and data structures</strong>. I did a 100+ hour DSA course in C++ with GeeksforGeeks, have solved 200+ problems, and built a key-value store with O(1) LRU and FIFO eviction from scratch, including its own doubly linked list, tests and a benchmark.</p>
+          <p>On the <strong>Python</strong> side I build backends and data tools: a Flask chatbot that routes requests across weather, Wikipedia and OpenAI APIs, and a Streamlit dashboard that scores sentiment on X posts and CSV data. I also work in <strong>SQL and R</strong> for analysis and modelling.</p>
           <p>Outside code, I led an online tech community of 250+ members, and I'm usually found with a cup of chai.</p>
         </div>
         <div class="tracks-col">
           <div class="track-row">
             <h3><span>01</span>Systems &amp; DSA</h3>
-            <p>Data structures from scratch, complexity analysis, STL, OOP design, and benchmarking.</p>
+            <p>Data structures from scratch, complexity analysis, STL, OOP design and benchmarking.</p>
           </div>
           <div class="track-row">
-            <h3><span>02</span>Backend Services</h3>
-            <p>Flask services, REST API integration, HTTPS clients with libcurl, and clean error handling.</p>
+            <h3><span>02</span>Backend</h3>
+            <p>Flask services, REST API integration, HTTPS clients with libcurl, clean error handling.</p>
           </div>
           <div class="track-row">
             <h3><span>03</span>Data &amp; ML</h3>
-            <p>Pandas, SQL analysis, R models, Tableau, and Streamlit dashboards built to answer concrete questions.</p>
+            <p>Pandas, SQL analysis, R models, Tableau and Streamlit dashboards that answer real questions.</p>
           </div>
         </div>
       </div>
@@ -1004,7 +1072,7 @@ cache.put(<em>"d"</em>, 4); // evicts "b" in O(1)</div>
     <section id="skills">
       <div class="sec-bar">
         <h2>Technical Specification</h2>
-        <span class="idx">Index 03 · Stack</span>
+        <span class="idx">Index 03 · Skills</span>
       </div>
       <table class="spec-table">
         <tr><th>Languages</th><td>C++ · Python · SQL · R · Java</td></tr>
@@ -1016,7 +1084,7 @@ cache.put(<em>"d"</em>, 4); // evicts "b" in O(1)</div>
 
     <section id="education">
       <div class="sec-bar">
-        <h2>Education &amp; Credentials</h2>
+        <h2>Education &amp; learning</h2>
         <span class="idx">Index 04 · 8 Certificates</span>
       </div>
       <div class="edu-cert-grid">
@@ -1024,7 +1092,7 @@ cache.put(<em>"d"</em>, 4); // evicts "b" in O(1)</div>
           <div class="col-label"><span>Education</span><span>2019 — 2025</span></div>
           <div class="edu-item">
             <div class="edu-meta"><span>Undergraduate</span><span>2021 – 2025</span></div>
-            <h3>B.Tech, Computer Science &amp; Engineering (Data Science)</h3>
+            <h3>B.Tech, Computer Science and Engineering (Data Science)</h3>
             <p>Lovely Professional University · Punjab</p>
           </div>
           <div class="edu-item">
@@ -1040,7 +1108,7 @@ cache.put(<em>"d"</em>, 4); // evicts "b" in O(1)</div>
         </div>
 
         <div class="cert-col">
-          <div class="col-label"><span>Certifications</span><span>8 Certificates · 7 Issuers</span></div>
+          <div class="col-label"><span>Certifications</span><span>8 certificates · 7 issuers</span></div>
 
           <div class="cert-row">
             <div><h4>Supervised Machine Learning: Regression &amp; Classification</h4><p>Stanford Online · DeepLearning.AI</p></div>
@@ -1060,10 +1128,10 @@ cache.put(<em>"d"</em>, 4); // evicts "b" in O(1)</div>
           </div>
 
           <div class="tableau-group">
-            <div class="col-label" style="margin-bottom:6px"><span>Tableau Track</span><span>4 Certificates</span></div>
+            <div class="col-label" style="margin-bottom:6px"><span>Tableau · Data visualization and dashboard design</span><span>4 certificates</span></div>
             <ul class="tableau-list">
-              <li><div>Fundamentals of Visualization with Tableau<span>UC Davis</span></div><a class="cert-verify" href="https://www.coursera.org/account/accomplishments/verify/2M6T6JNPRLLB" target="_blank" rel="noopener">Verify ↗</a></li>
-              <li><div>Data Visualization with Tableau Project<span>UC Davis</span></div><a class="cert-verify" href="https://www.coursera.org/account/accomplishments/verify/THYB54XNQTQG" target="_blank" rel="noopener">Verify ↗</a></li>
+              <li><div>Fundamentals of Visualization with Tableau<span>University of California, Davis</span></div><a class="cert-verify" href="https://www.coursera.org/account/accomplishments/verify/2M6T6JNPRLLB" target="_blank" rel="noopener">Verify ↗</a></li>
+              <li><div>Data Visualization with Tableau Project<span>University of California, Davis</span></div><a class="cert-verify" href="https://www.coursera.org/account/accomplishments/verify/THYB54XNQTQG" target="_blank" rel="noopener">Verify ↗</a></li>
               <li><div>Introduction to Tableau<span>Tableau Learning Partner</span></div><a class="cert-verify" href="https://www.coursera.org/account/accomplishments/verify/AK58RQZBNB54" target="_blank" rel="noopener">Verify ↗</a></li>
               <li><div>Data Visualization with Tableau<span>Board Infinity</span></div><a class="cert-verify" href="https://www.coursera.org/account/accomplishments/verify/MQDK8SH9UMSP" target="_blank" rel="noopener">Verify ↗</a></li>
             </ul>
@@ -1074,14 +1142,19 @@ cache.put(<em>"d"</em>, 4); // evicts "b" in O(1)</div>
 
     <section id="contact" class="contact">
       <div>
-        <div class="kicker">Index 05 · Contact</div>
+        <div class="kicker">Index 05 · What's next?</div>
         <h2>Let's build something.</h2>
-        <p>I'm open to software engineering, backend, and data roles. If you have an opening or want to talk systems, my inbox is open.</p>
+        <p>I'm looking for software engineering, backend and data roles. If you have an opening or just want to talk tech, my inbox is open.</p>
       </div>
       <div class="contact-actions">
-        <a href="mailto:vineet0001pal@gmail.com" class="btn btn-primary">Send Email →</a>
+        <a href="mailto:vineet0001pal@gmail.com" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+          <span>Say hello →</span>
+        </a>
         <button type="button" class="copy-btn" id="copyMail">
-          vineet0001pal@gmail.com <small id="copyHint">[copy]</small>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>vineet0001pal@gmail.com</span>
+          <small id="copyHint">[copy]</small>
         </button>
       </div>
     </section>
@@ -1089,7 +1162,7 @@ cache.put(<em>"d"</em>, 4); // evicts "b" in O(1)</div>
 
   <footer>
     <span>© <span id="yr"></span> Vineet Pal</span>
-    <span>HTML · CSS · Vanilla JS — Zero Frameworks</span>
+    <span>Built with HTML, CSS &amp; JavaScript by Vineet Pal</span>
   </footer>
 </div>
 
@@ -1126,7 +1199,7 @@ cache.put(<em>"d"</em>, 4); // evicts "b" in O(1)</div>
   // Interactive 3-slot LRU / FIFO cache simulator
   const CAP = 3;
   let policy = 'LRU';
-  let entries = ['c', 'b', 'a']; // index 0 = MRU/Newest, last = eviction candidate
+  let entries = ['c', 'b', 'a'];
   let highlightKey = null;
   const slotsEl = document.getElementById('cacheSlots');
   const logEl = document.getElementById('simLog');
@@ -1174,13 +1247,13 @@ cache.put(<em>"d"</em>, 4); // evicts "b" in O(1)</div>
       if (op === 'get') {
         if (idx === -1) {
           highlightKey = null;
-          logEl.innerHTML = '<strong>get("' + k + '") → std::nullopt</strong> (cache miss).';
+          logEl.innerHTML = '<strong>get("' + k + '") → std::nullopt</strong> (miss).';
         } else {
           highlightKey = k;
           if (policy === 'LRU') {
             entries.splice(idx, 1);
             entries.unshift(k);
-            logEl.innerHTML = '<strong>get("' + k + '") → HIT.</strong> Promoted "' + k + '" to head (MRU).';
+            logEl.innerHTML = '<strong>get("' + k + '") → HIT.</strong> "' + k + '" is now most recent.';
           } else {
             logEl.innerHTML = '<strong>get("' + k + '") → HIT.</strong> FIFO ignores recency; order unchanged.';
           }
@@ -1196,7 +1269,7 @@ cache.put(<em>"d"</em>, 4); // evicts "b" in O(1)</div>
         } else if (entries.length >= CAP) {
           const evicted = entries.pop();
           entries.unshift(k);
-          logEl.innerHTML = '<strong>put("' + k + '") → full.</strong> <span class="evict">Evicted "' + evicted + '"</span> under ' + policy + ' in O(1).';
+          logEl.innerHTML = '<strong>put("' + k + '") → full:</strong> <span class="evict">evicts "' + evicted + '"</span>, O(1).';
         } else {
           entries.unshift(k);
           logEl.innerHTML = '<strong>put("' + k + '") → inserted</strong> at head in O(1).';
