@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="paper">
+<html lang="en" data-theme="carbon">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vineet Pal — Software Developer</title>
 <meta name="description" content="Vineet Pal: software developer working with C++, Python and data. B.Tech CSE (Data Science), LPU 2025. Projects in systems, backend and data analysis.">
-<meta name="theme-color" content="#F4F2EC">
+<meta name="theme-color" content="#0B0B0C">
 <meta property="og:title" content="Vineet Pal — Software Developer">
 <meta property="og:description" content="C++, Python and data. Projects in systems, backend and data analysis.">
 <meta property="og:type" content="website">
@@ -571,22 +571,50 @@ h1 em{font-style:italic;color:var(--accent)}
   word-spacing:.18em;
 }
 .proj-card .stack-line{margin-top:auto;padding-top:12px}
-.more-row{
-  padding:20px 36px;
+
+/* centered archive tile in 6th slot */
+.archive-cell{
+  padding:32px 36px;
   border-bottom:1px solid var(--rule);
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  font-family:var(--mono);
-  font-size:12.5px;
+  justify-content:center;
+  background:var(--surface);
 }
-.more-row a{
+.archive-cell.span-full{grid-column:1 / -1}
+.archive-box{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:10px;
+  padding:22px 28px;
+  border:1px solid var(--rule);
+  background:var(--bg);
+  transition:border-color .2s,background .2s,transform .2s,box-shadow .2s;
+}
+.archive-box:hover{
+  border-color:var(--accent);
+  background:var(--accent-soft);
+  transform:translateY(-2px);
+  box-shadow:4px 4px 0 var(--accent);
+}
+.archive-box-top{
   display:inline-flex;
   align-items:center;
-  gap:7px;
+  gap:9px;
+  font-family:var(--mono);
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--ink);
 }
-.more-row a svg{width:14px;height:14px}
-.more-row a:hover{color:var(--accent)}
+.archive-box:hover .archive-box-top{color:var(--accent)}
+.archive-box-top svg{width:17px;height:17px;flex:none}
+.archive-box-sub{
+  font-family:var(--mono);
+  font-size:11.5px;
+  color:var(--muted);
+}
 
 /* about & tracks */
 .about-grid{
@@ -705,12 +733,6 @@ h1 em{font-style:italic;color:var(--accent)}
   border-bottom:1px solid transparent;
 }
 .cert-verify:hover{border-color:var(--accent)}
-.cert-muted{
-  flex:none;
-  font-family:var(--mono);
-  font-size:11px;
-  color:var(--dim);
-}
 .tableau-group{
   margin-top:12px;
   padding-top:14px;
@@ -808,8 +830,8 @@ footer{
     border-left:none;
     border-top:1px solid var(--rule-soft);
   }
-  .hero-left,.hero-right,.fp-main,.fp-side,.proj-card,.about-copy,.edu-col,.cert-col,.contact{padding:28px 18px}
-  .sec-bar,.more-row,footer{padding:16px 18px}
+  .hero-left,.hero-right,.fp-main,.fp-side,.proj-card,.archive-cell,.about-copy,.edu-col,.cert-col,.contact{padding:28px 18px}
+  .sec-bar,footer{padding:16px 18px}
   .spec-table th,.spec-table td{display:block;width:100%;padding:12px 18px;border-right:none}
   .spec-table th{padding-bottom:4px}
 }
@@ -823,7 +845,7 @@ footer{
 
   <div class="topbar">
     <div><span class="status-dot"></span>Ghaziabad, IN · Open to SDE, Backend &amp; Data Roles · LPU '25</div>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">Theme: Paper</button>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">Theme: Carbon</button>
   </div>
 
   <nav>
@@ -977,7 +999,7 @@ cache.get(<em>"b"</em>);     <span class="c">// std::nullopt (miss)</span></div>
         </div>
       </article>
 
-      <div class="proj-grid">
+      <div class="proj-grid" id="projGrid">
         <article class="proj-card" data-cat="data">
           <div class="tag-line">
             <span>Data &amp; ML</span>
@@ -1065,14 +1087,16 @@ cache.get(<em>"b"</em>);     <span class="c">// std::nullopt (miss)</span></div>
           </ul>
           <div class="stack-line">R · ggplot2 · rpart · e1071</div>
         </article>
-      </div>
 
-      <div class="more-row">
-        <span>Full source history &amp; smaller experiments</span>
-        <a href="https://github.com/Vineet0001?tab=repositories" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          <span>See everything on GitHub ↗</span>
-        </a>
+        <div class="archive-cell" id="archiveCell">
+          <a class="archive-box" href="https://github.com/Vineet0001?tab=repositories" target="_blank" rel="noopener">
+            <span class="archive-box-top">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              <span>See everything on GitHub ↗</span>
+            </span>
+            <span class="archive-box-sub">Full source history &amp; smaller experiments</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -1156,7 +1180,7 @@ cache.get(<em>"b"</em>);     <span class="c">// std::nullopt (miss)</span></div>
           </div>
           <div class="cert-row">
             <div><h4>Python for Data Science &amp; AI: Hands-On Development</h4><p>IBM</p></div>
-            <span class="cert-muted">IBM</span>
+            <a class="cert-verify" href="#">Verify ↗</a>
           </div>
           <div class="cert-row">
             <div><h4>R Programming</h4><p>Johns Hopkins University</p></div>
@@ -1207,13 +1231,13 @@ cache.get(<em>"b"</em>);     <span class="c">// std::nullopt (miss)</span></div>
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.getElementById('yr').textContent = new Date().getFullYear();
 
-  // Theme toggle (Paper / Carbon)
+  // Theme toggle (Carbon default, Paper second)
   const root = document.documentElement;
   const themeBtn = document.getElementById('themeToggle');
   const saved = localStorage.getItem('vp-theme');
-  if (saved === 'carbon') {
-    root.setAttribute('data-theme', 'carbon');
-    themeBtn.textContent = 'Theme: Carbon';
+  if (saved === 'paper') {
+    root.setAttribute('data-theme', 'paper');
+    themeBtn.textContent = 'Theme: Paper';
   }
   themeBtn.addEventListener('click', () => {
     const next = root.getAttribute('data-theme') === 'carbon' ? 'paper' : 'carbon';
@@ -1350,9 +1374,11 @@ cache.get(<em>"b"</em>);     <span class="c">// std::nullopt (miss)</span></div>
   });
   renderCache();
 
-  // Project filter with aria-pressed
+  // Project filter with aria-pressed & archive cell alignment
   const filterBtns = document.querySelectorAll('.filter-btn');
   const items = document.querySelectorAll('[data-cat]');
+  const gridCards = document.querySelectorAll('#projGrid .proj-card');
+  const archiveCell = document.getElementById('archiveCell');
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       filterBtns.forEach(b => {
@@ -1365,6 +1391,8 @@ cache.get(<em>"b"</em>);     <span class="c">// std::nullopt (miss)</span></div>
         const show = f === 'all' || item.dataset.cat.split(' ').includes(f);
         item.classList.toggle('hide', !show);
       });
+      const visibleGridCount = Array.from(gridCards).filter(c => !c.classList.contains('hide')).length;
+      archiveCell.classList.toggle('span-full', visibleGridCount % 2 === 0);
     });
   });
 
